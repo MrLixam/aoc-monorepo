@@ -3,6 +3,29 @@
 #include <fstream>
 #include <sstream>
 
+size_t find_shortest(std::string &input)
+{
+	size_t max = input.size();
+	for (size_t i = 1; i < max; i++)
+	{
+		std::string repeating(i, '?'); // we get a string that is fully unconstrained that we specify going over the initial string
+		bool valid = true;
+		for (size_t j = 0; j < max && valid; j++)
+		{
+			char c = input[j];
+			if (c == '?') continue;
+			size_t constraint = j % i; // we get what position inside our made string maps to the input
+			if (repeating[constraint] == '?')
+				repeating[constraint] = c;
+			else if (repeating[constraint] != c)
+				valid = false;
+		}
+		if (valid)
+			return i;
+	}
+	return max;
+}
+
 int main(int argc, char **argv)
 {
 	std::ifstream file;
@@ -12,9 +35,11 @@ int main(int argc, char **argv)
 		file.open("input", std::ifstream::in);
 
 	std::string line;
-	while(getline(file, line))
+	std::string full;
+	while (getline(file, line))
 	{
-
+		full += line;
 	}
+	std::cout << find_shortest(full) << std::endl;
 	return (1);
 }
