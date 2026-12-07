@@ -10,7 +10,7 @@ part1: part1.cpp
 	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS)
 
 part2: part2.cpp
-	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) -I/usr/include/eigen3.hpp -o $@ $< $(LDFLAGS)
 
 debug: clean
 	$(MAKE) CXXFLAGS="$(DEBUGFLAGS)" all
