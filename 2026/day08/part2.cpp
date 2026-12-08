@@ -1,8 +1,10 @@
+#include <cmath>
 #include <iostream>
 #include <string>
 #include <fstream>
 #include <sstream>
 #include <vector>
+#include <chrono>
 
 	/*
 	- the size of the string at step i is defined as L(i) = len(seed) + (i * (i + 1)) / 2
@@ -26,6 +28,11 @@ char char_at(size_t n, std::string &base)
 	size_t target = n - base.size();
 	size_t steps = 0;
 
+	double intermediate = (-1 + std::sqrt(1 + 8 * target)) / 2;
+
+	steps = static_cast<size_t>(intermediate);
+	while (steps > 0 && steps * (steps + 1) / 2 >= target)
+		steps--;
 	while (steps * (steps + 1) / 2 < target)
 		steps++;
 
@@ -64,12 +71,15 @@ int main(int argc, char **argv)
 	ss >> tmp;
 	final_size += + 100000000000000;
 
+	auto start = std::chrono::steady_clock::now();
 	std::string result;
 	for (size_t i = 0; i < tmp; i++)
 	{
 		result += char_at(final_size + i, seed);
 	}
+	auto end = std::chrono::steady_clock::now();
+	auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start);
 	std::cout << result << std::endl;
-
+	std::cout << "Took: " << duration.count() << " microseconds" << std::endl;
 	return (1);
 }
