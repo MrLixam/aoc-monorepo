@@ -1,6 +1,6 @@
 CXX := clang++
 CXXFLAGS := -Wall -Wextra -O3
-DEBUGFLAGS := -Wall -Wextra -g -O0 -DDEBUG -fsanitize=address,undefined
+DEBUGFLAGS := -Wall -Wextra -g -O0 -DDEBUG -fsanitize=address,undefined -fno-omit-frame-pointer -pg
 
 .PHONY: all debug clean
 
@@ -16,4 +16,4 @@ debug: clean
 	$(MAKE) CXXFLAGS="$(DEBUGFLAGS)" all
 
 clean:
-	rm -f part1 part2 .flags
+	rm -f part1 part2
